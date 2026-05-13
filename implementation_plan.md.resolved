@@ -1,0 +1,313 @@
+# Mugisha Isaie — Professional Portfolio Website (v2)
+
+## Executive Summary
+
+A premium, animated, single-page portfolio built with **React + Tailwind CSS + Framer Motion** that positions **Mugisha Isaie** as a full-stack web developer, instructor, and founder of MITECH HUB. Features dark/light mode, cinematic scroll animations, and a conversion-optimized layout.
+
+> [!IMPORTANT]
+> **Three business goals this portfolio serves:**
+> 1. **Client Acquisition** — Convert visitors into freelance/agency clients
+> 2. **Student Enrollment** — Drive traffic to MITECH HUB Academy courses
+> 3. **Professional Authority** — Establish credibility for partnerships and hiring
+
+---
+
+## Visual Design Preview
+
+````carousel
+![Hero section with gradient name, floating code symbols, and Hire Me CTA](C:\Users\MUGISHA\.gemini\antigravity\brain\9bc8f4da-1f94-4dba-ba12-06658f5c503b\hero_section_mockup_1778671598252.png)
+<!-- slide -->
+![Skills grid with glassmorphism cards and proficiency indicators](C:\Users\MUGISHA\.gemini\antigravity\brain\9bc8f4da-1f94-4dba-ba12-06658f5c503b\skills_section_mockup_1778671624943.png)
+<!-- slide -->
+![Project cards with tech tags, screenshots, and featured badge](C:\Users\MUGISHA\.gemini\antigravity\brain\9bc8f4da-1f94-4dba-ba12-06658f5c503b\projects_section_mockup_1778671652829.png)
+<!-- slide -->
+![Complete page flow from nav to footer](C:\Users\MUGISHA\.gemini\antigravity\brain\9bc8f4da-1f94-4dba-ba12-06658f5c503b\full_page_layout_1778671669642.png)
+<!-- slide -->
+![Contact form with social links and dark footer](C:\Users\MUGISHA\.gemini\antigravity\brain\9bc8f4da-1f94-4dba-ba12-06658f5c503b\contact_footer_mockup_1778671693329.png)
+````
+
+---
+
+## Updated Technology Stack
+
+| Layer | Technology | Why |
+|-------|-----------|-----|
+| **Build Tool** | Vite | Instant HMR, fast builds |
+| **UI Framework** | React 18 | Proves your React skills; enables dark mode via state |
+| **Styling** | Tailwind CSS v3 | `dark:` classes, responsive utilities, design tokens |
+| **Animations** | Framer Motion | Spring physics, scroll-triggered reveals, layout animations |
+| **Fonts** | Google Fonts (Inter, Fira Code) | Premium typography |
+| **Icons** | React Icons (Lucide) | Tree-shakeable, lightweight |
+| **Form Handling** | EmailJS or Formspree | No backend needed |
+| **Deployment** | Vercel / GitHub Pages | Free, fast, custom domain |
+
+---
+
+## Design System
+
+### Color Palette (Dark + Light Mode)
+
+| Token | Dark Mode | Light Mode |
+|-------|-----------|------------|
+| `--bg-primary` | `#0a0e27` Deep Space | `#f8fafc` Snow White |
+| `--bg-secondary` | `#111631` Dark Indigo | `#f1f5f9` Soft Gray |
+| `--bg-card` | `rgba(255,255,255,0.05)` | `rgba(0,0,0,0.03)` |
+| `--border-card` | `rgba(255,255,255,0.08)` | `rgba(0,0,0,0.08)` |
+| `--accent-gradient` | `#00d4ff → #7b2ff7` | `#0066ff → #7b2ff7` |
+| `--text-primary` | `#ffffff` | `#0f172a` |
+| `--text-secondary` | `#8892b0` | `#64748b` |
+| `--text-accent` | `#00d4ff` Cyan | `#0066ff` Royal Blue |
+
+### Typography
+- **Headings:** Inter, 700/800 weight
+- **Body:** Inter, 400 weight
+- **Code:** Fira Code, monospace
+
+---
+
+## Website Sections (10 Total)
+
+### 1. Navigation Bar (Fixed + Glassmorphism)
+- Logo "MI" monogram with gradient
+- Links: Home, About, Skills, Projects, Teaching, Contact
+- **Dark/Light mode toggle** (sun/moon icon with smooth transition)
+- Glassmorphism `backdrop-filter: blur(20px)` — adapts to theme
+- Mobile: hamburger menu with Framer Motion slide-in panel
+- Active section highlighted via Intersection Observer
+
+### 2. Hero Section (Full Viewport)
+- **Animated particle canvas** background (connecting dots)
+- Framer Motion stagger animation on load (text appears word by word)
+- **Typewriter effect** cycling: "Web Developer" → "Instructor" → "MITECH HUB Founder"
+- Gradient text on name via `bg-clip-text`
+- Two CTAs: "Hire Me" (filled gradient) + "View Projects" (outlined)
+- Social icons row (GitHub, LinkedIn, YouTube) with hover glow
+- Scroll-down bounce indicator
+- Your professional photo with gradient ring border
+
+### 3. About Me (Two-Column)
+- Photo with CSS 3D tilt effect on hover (Framer Motion `useMotionValue`)
+- Bio text with key highlights
+- Quick info pills: 📍 Kigali, Rwanda | 🎓 Tunga College | 💼 MITECH HUB
+- "Download CV" button with gradient border
+- Framer Motion fade-up on scroll
+
+### 4. Skills / Tech Stack (Filterable Grid)
+- Filter tabs: **All** | Frontend | Backend | Languages
+- Glassmorphism cards with tech icon + name + animated progress bar
+- Progress bars animate from 0% to target on scroll (Framer Motion `useInView`)
+- Stagger animation (100ms delay per card)
+- Hover: card lifts + subtle gradient border glow
+
+| Skill | Category | Level |
+|-------|----------|-------|
+| HTML5 | Frontend | 95% |
+| CSS3 | Frontend | 90% |
+| JavaScript | Frontend | 88% |
+| React | Frontend | 82% |
+| Tailwind CSS | Frontend | 85% |
+| Node.js | Backend | 80% |
+| MongoDB | Backend | 75% |
+| MySQL | Backend | 72% |
+| PHP | Backend | 70% |
+| Python | Languages | 60% |
+| C | Languages | 55% |
+
+### 5. Projects Showcase (Filterable Grid)
+- Filter: All | Web Apps | Websites | Templates
+- Cards with image overlay on hover → "View Live" + "Source Code" buttons
+- Tech stack pills (colored badges)
+- Featured badge on top projects
+- Framer Motion `layoutId` for smooth filter transitions
+- "Load More" progressive reveal
+
+### 6. Services Section (What I Offer)
+- Three service cards matching your old portfolio:
+  - 🖥️ **Web & App Development** — Modern, fast, responsive applications
+  - 🎓 **Web Development Instruction** — Step-by-step courses for beginners
+  - 🤝 **Mentorship & Consulting** — Career guidance and code reviews
+- Each card with icon, description, and CTA link
+
+### 7. Teaching & Academy
+- MITECH HUB Academy banner with stats (500+ students, 134 videos, 4.8★)
+- Embedded YouTube player (latest tutorial)
+- Course cards with pricing
+- YouTube subscribe CTA
+
+### 8. Stats Counter (Gradient Strip)
+- Animated count-up: 50+ Projects | 500+ Students | 100+ Products | 4.8 Rating
+- Framer Motion `useInView` + `animate` for number counting
+- Gradient background to break visual sections
+
+### 9. Testimonials (Auto-Carousel)
+- Glassmorphism quote cards with star ratings
+- Auto-sliding with dot navigation
+- Framer Motion `AnimatePresence` for smooth transitions
+
+### 10. Contact + Footer
+- Split layout: Form (left) + Contact info (right)
+- Form: Name, Email, Subject, Message + "Send Message" gradient button
+- Real-time validation with error states
+- Social links with hover glow
+- Footer: quick links, copyright, back-to-top button
+
+---
+
+## Dark/Light Mode Implementation
+
+```
+ThemeContext (React Context)
+├── Reads from localStorage on mount (persists preference)
+├── Falls back to system preference (prefers-color-scheme)
+├── Toggle button in navbar (sun ↔ moon with Framer Motion rotation)
+└── Applies 'dark' class to <html> → Tailwind dark: variants activate
+```
+
+- Smooth CSS transition on theme change (300ms on background-color, color)
+- All components use Tailwind `dark:` prefixed classes
+- Glassmorphism cards adapt opacity and blur for each theme
+
+---
+
+## Framer Motion Animation Plan
+
+| Element | Animation Type | Config |
+|---------|---------------|--------|
+| Hero text | `stagger` children fade-up | delay: 0.1s each |
+| Section headings | `whileInView` fade-up | once: true |
+| Skill cards | `stagger` with `delayChildren` | 0.08s per card |
+| Progress bars | `whileInView` width spring | stiffness: 50 |
+| Project cards | `layout` + filter transition | type: "spring" |
+| Page sections | `whileInView` opacity + y | threshold: 0.2 |
+| Testimonials | `AnimatePresence` slide | mode: "wait" |
+| Dark/light toggle | `rotate` + `scale` | type: "spring" |
+| Mobile menu | `slideIn` from right | type: "tween" |
+| Buttons | `whileHover` scale + shadow | scale: 1.05 |
+| Social icons | `whileHover` glow + scale | scale: 1.2 |
+| Stats numbers | `useMotionValue` count-up | duration: 2s |
+
+---
+
+## Project File Structure
+
+```
+MY PORTFOLIO WEBSITE/
+├── index.html
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+├── postcss.config.js
+├── public/
+│   ├── favicon.ico
+│   └── resume.pdf
+├── src/
+│   ├── main.jsx                    # Entry point
+│   ├── App.jsx                     # Root component + routing
+│   ├── index.css                   # Tailwind directives + custom CSS
+│   ├── context/
+│   │   └── ThemeContext.jsx        # Dark/light mode state
+│   ├── data/
+│   │   └── portfolio.js            # All portfolio data (easy to edit)
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── About.jsx
+│   │   ├── Skills.jsx
+│   │   ├── Projects.jsx
+│   │   ├── Services.jsx
+│   │   ├── Teaching.jsx
+│   │   ├── Stats.jsx
+│   │   ├── Testimonials.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Footer.jsx
+│   │   ├── ParticleBackground.jsx
+│   │   └── ThemeToggle.jsx
+│   └── assets/
+│       ├── images/
+│       │   ├── profile.jpg
+│       │   └── projects/
+│       └── icons/
+└── README.md
+```
+
+> [!TIP]
+> **All personal data lives in `src/data/portfolio.js`** — a single config file where you update your name, skills, projects, testimonials, and contact info. This makes it trivial to customize later.
+
+---
+
+## Business Funnel Strategy
+
+```mermaid
+graph TD
+    A["Portfolio Landing"] --> B["Hire Me CTA"]
+    A --> C["View Projects"]
+    A --> D["Academy Link"]
+    A --> E["YouTube Embed"]
+    
+    B --> F["Freelance Revenue"]
+    C --> G["Agency Credibility"]
+    D --> H["Course Sales"]
+    E --> I["YouTube Growth → Monetization"]
+    
+    G --> J["Template Store Traffic"]
+```
+
+---
+
+## Proposed Changes Summary
+
+### Setup & Config (4 files)
+- **[NEW]** `package.json` — React, Tailwind, Framer Motion deps
+- **[NEW]** `vite.config.js` — Vite React plugin config
+- **[NEW]** `tailwind.config.js` — Custom colors, fonts, dark mode config
+- **[NEW]** `postcss.config.js` — Tailwind + autoprefixer
+
+### Core Application (3 files)
+- **[NEW]** `src/main.jsx` — React DOM entry point
+- **[NEW]** `src/App.jsx` — Root layout with all sections
+- **[NEW]** `src/index.css` — Tailwind directives, custom properties, global styles
+
+### Data & Context (2 files)
+- **[NEW]** `src/data/portfolio.js` — All editable portfolio content
+- **[NEW]** `src/context/ThemeContext.jsx` — Dark/light mode provider
+
+### Components (13 files)
+- **[NEW]** `Navbar.jsx` — Fixed glassmorphism nav with theme toggle
+- **[NEW]** `Hero.jsx` — Animated hero with particles + typewriter
+- **[NEW]** `About.jsx` — Two-column bio section
+- **[NEW]** `Skills.jsx` — Filterable tech stack grid
+- **[NEW]** `Projects.jsx` — Filterable project showcase
+- **[NEW]** `Services.jsx` — Service offerings cards
+- **[NEW]** `Teaching.jsx` — Academy section with YouTube embed
+- **[NEW]** `Stats.jsx` — Animated counter strip
+- **[NEW]** `Testimonials.jsx` — Auto-carousel with quotes
+- **[NEW]** `Contact.jsx` — Form + social links
+- **[NEW]** `Footer.jsx` — Links + copyright
+- **[NEW]** `ParticleBackground.jsx` — Canvas particle system
+- **[NEW]** `ThemeToggle.jsx` — Animated sun/moon toggle
+
+---
+
+## Verification Plan
+
+### Automated
+1. `npm run dev` — verify dev server starts without errors
+2. `npm run build` — verify production build succeeds
+3. Browser test: verify all 10 sections render, dark/light toggle works, animations fire on scroll
+
+### Visual
+- Record full scroll-through in both dark and light mode
+- Test responsive at 375px (mobile), 768px (tablet), 1440px (desktop)
+- Run Lighthouse audit targeting 90+ across all categories
+
+---
+
+## Remaining Items (Your Input Needed Later)
+
+> [!NOTE]
+> These items use **placeholders for now** — you can swap them anytime by editing `src/data/portfolio.js`:
+> - Profile photo → placeholder gradient avatar
+> - Project screenshots → generated placeholder images
+> - Testimonials → professional placeholder quotes
+> - Resume PDF → download button disabled until you add the file
+> - Contact email → uses your LinkedIn email as default
